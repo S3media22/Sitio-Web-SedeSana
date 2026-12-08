@@ -1,0 +1,323 @@
+<!doctype html>
+<!--
+  SedeSana · landing + repositorio
+  Estructura:  index.html  ·  css/styles.css  ·  js/app.js  ·  assets/img/*  ·  assets/vendor/lenis.min.js
+  Seguridad:   CSP restrictiva (sin inline), referrer-policy, video local, sin CDN de scripts.
+  Servidor:    añade además cabeceras HTTP (la CSP por <meta> no soporta frame-ancestors):
+               Content-Security-Policy: frame-ancestors 'none' · X-Content-Type-Options: nosniff
+               Strict-Transport-Security · Permissions-Policy
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' https:; frame-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="description"
+      content="SedeSana · Sede Saludable Natural: alimentación sana y salud natural."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SedeSana · Sede Saludable Natural</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="grano">
+    <div id="land">
+      <header>
+        <a class="marca" href="#" aria-label="SedeSana, inicio"
+          ><img src="assets/img/logo.webp" alt="" /><b>SedeSana</b
+          ><span class="mono">sede saludable natural</span></a
+        >
+        <nav class="mono">
+          <a href="#nosotros"><span data-t="Quiénes somos">Quiénes somos</span></a
+          ><a href="#respira"><span data-t="Respira">Respira</span></a
+          ><a href="#portadas"><span data-t="Los tomos">Los tomos</span></a>
+        </nav>
+        <button class="entrar mono" id="abrirL">Ingresar</button>
+      </header>
+
+      <div class="escena" id="escena" aria-hidden="true">
+        <div class="giro" id="giroMesa"><div class="tablero" id="tablero"></div></div>
+        <div class="foco" id="foco"></div>
+        <div class="giro" id="giroTazas"></div>
+      </div>
+
+      <div class="ficha" id="ficha">
+        <div class="cont mono">
+          <span id="num">01</span><span class="barra"><i id="barraProg"></i></span><span id="total">03</span>
+        </div>
+        <h1 class="nombre" id="nombre"></h1>
+        <div class="cuerpo">
+          <div class="origen mono" id="origen"></div>
+          <p class="desc" id="desc"></p>
+          <div class="notas" id="notas"></div>
+          <div class="compra">
+            <div class="precio odo" id="precio"></div>
+            <span class="mono mute" id="unidad"></span>
+            <button class="cta cta--claro" id="ver" data-iman hidden>Ver video ▶</button>
+            <button class="cta" id="pedir" data-iman>
+              Ingresar
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="puntos" id="puntos"></div>
+      <div class="pista mono" id="pista">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="18 8 22 12 18 16" />
+          <polyline points="6 8 2 12 6 16" />
+          <line x1="2" x2="22" y1="12" y2="12" /></svg
+        >Desplaza o arrastra la mesa
+      </div>
+      <div class="cursor" id="cursor">
+        <div class="prod" id="prod"></div>
+        <div class="aro"></div>
+        <div class="etiqueta" id="etiqueta">Arrastra</div>
+      </div>
+      <div class="rueda" id="rueda"></div>
+
+      <main>
+        <section id="nosotros" class="dos">
+          <figure class="foto" id="foto">
+            <svg class="esc" id="fotoSvg"></svg>
+            <figcaption class="mono">Quiénes somos</figcaption>
+          </figure>
+          <div class="texto sube">
+            <div class="eyebrow mono">Quiénes somos</div>
+            <h2>Una voz de la naturaleza, una propuesta para la <em>humanidad</em>.</h2>
+            <p>
+              SedeSana es una fuente de información técnica, conocimiento y experiencias propias y de
+              reconocidos especialistas, fruto de más de 35 años dedicados a motivar la alimentación sana y la
+              salud natural.
+            </p>
+            <p>
+              Somos motivadores de un estilo de vida saludable con lo natural. No somos médicos ni ofrecemos
+              consultas.
+            </p>
+            <div class="cifras">
+              <div><b data-hasta="35">0</b><span class="mono">Años de trabajo</span></div>
+              <div><b data-hasta="3">0</b><span class="mono">Tomos</span></div>
+              <div><b data-hasta="5">0</b><span class="mono">Carpetas de video</span></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="marquesina" aria-label="Reseñas"><div class="pista-m" id="mq"></div></div>
+
+        <section id="respira" class="carta-sec">
+          <div class="intro sube">
+            <div class="eyebrow mono">Respira</div>
+            <h2>Observa, respira, <em>vuelve</em> a ti.</h2>
+            <p>Pasa el cursor por cada palabra y deja que la naturaleza te acompañe.</p>
+          </div>
+          <div class="filas sube" id="filas"></div>
+        </section>
+
+        <section id="portadas">
+          <div class="sube">
+            <div class="eyebrow mono">La escuela</div>
+            <h2>Los tres tomos del <em>libro</em>.</h2>
+          </div>
+          <div class="tilts" id="tilts"></div>
+        </section>
+
+        <section id="acceso" class="visita">
+          <div class="sube">
+            <div class="eyebrow mono">Acceso</div>
+            <h2>Entra a tu <em>repositorio</em> de salud natural.</h2>
+          </div>
+          <div class="tarjeta sube">
+            <div class="row">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              </svg>
+              <div>
+                <b>Material de referencia</b
+                ><span>No es una guía para automedicarse ni sustituye a tu médico.</span>
+              </div>
+            </div>
+            <div class="row">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4M12 16h.01" />
+              </svg>
+              <div>
+                <b>No somos médicos</b
+                ><span>No ofrecemos consultas ni opinamos sobre fórmulas o exámenes médicos.</span>
+              </div>
+            </div>
+            <button class="cta" data-iman id="abrirL2">
+              Ingresar al repositorio
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <div class="gigante" id="gigante" aria-label="SedeSana"></div>
+        <footer class="mono">
+          <span>SedeSana · Sede Saludable Natural</span><span>Un segundo hogar</span
+          ><span>Referencia, no medicina</span>
+        </footer>
+      </main>
+
+      <div class="velo" id="velo"></div>
+      <aside class="panel" id="panel" aria-hidden="true" aria-label="Ingresar">
+        <div class="top mono">
+          <span>Acceso</span
+          ><button class="cerrar" id="cerrar" aria-label="Cerrar">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+        <img src="assets/img/logo.webp" alt="" width="64" height="64" class="logo-redondo" />
+        <h3>Bienvenido a casa</h3>
+        <p class="sub">Ingresa con tu usuario registrado para abrir el repositorio.</p>
+        <form id="f">
+          <div>
+            <label for="u">Usuario</label
+            ><input
+              id="u"
+              autocomplete="username"
+              maxlength="64"
+              required
+              spellcheck="false"
+              autocapitalize="off"
+            />
+          </div>
+          <div class="mt14">
+            <label for="p">Contraseña</label
+            ><input id="p" type="password" autocomplete="current-password" maxlength="64" required />
+          </div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="cta mt6" type="submit">Entrar</button>
+        </form>
+        <small>Demostración: usuario <b>SedeSana</b> · clave <b>sana2026</b></small>
+      </aside>
+      <div class="vid" id="vid" aria-hidden="true">
+        <div class="vbox">
+          <button class="cerrar" id="cvid" aria-label="Cerrar video">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+          <div class="marco" id="marco"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="repo">
+      <div class="rtop">
+        <div>
+          <img src="assets/img/logo.webp" alt="" width="40" height="40" class="logo-redondo" /><b
+            class="rtop-marca"
+            >SedeSana</b
+          ><span class="mono mute">repositorio</span
+          ><button class="entrar mono auto-izq" id="salir">Salir</button>
+        </div>
+      </div>
+      <div class="rcont">
+        <div class="crumbs mono" id="crumbs"></div>
+        <h2 id="rt"></h2>
+        <div class="grid" id="rg"></div>
+      </div>
+    </div>
+
+    <!-- Emisora virtual: la URL del stream se configura en js/radio.js -->
+    <div class="radio" id="radio" role="region" aria-label="Emisora en línea">
+      <button
+        class="radio-play"
+        id="radioPlay"
+        type="button"
+        aria-label="Reproducir emisora"
+        aria-pressed="false"
+      >
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
+        </svg>
+      </button>
+      <div class="radio-info">
+        <span class="radio-estado mono" id="radioEstado" aria-live="polite">En vivo</span>
+        <b id="radioNombre"></b>
+      </div>
+      <span class="radio-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <input
+        class="radio-vol"
+        id="radioVol"
+        type="range"
+        min="0"
+        max="1"
+        step="0.05"
+        value="0.8"
+        aria-label="Volumen"
+      />
+    </div>
+    <script src="assets/vendor/lenis.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/radio.js" defer></script>
+  </body>
+</html>
