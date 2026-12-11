@@ -235,7 +235,7 @@ $("#tilts").innerHTML = [
       `<div class="cv"><div class="art">${SC[c[1]]}</div><div class="ttl">${esc(c[0])}<small class="mono">Libro de la escuela</small></div></div>`,
   )
   .join("");
-$("#gigante").innerHTML = [..."sedesana"].map((c, i) => `<span class="l" data-d="${i}">${c}</span>`).join("");
+$("#gigante").innerHTML = [..."SedeSana"].map((c, i) => `<span class="l" data-d="${i}">${c}</span>`).join("");
 retardos($("#gigante"));
 $("#tablero").innerHTML =
   '<svg viewBox="-100 -100 200 200"><path id="anillo" d="M0 -91A91 91 0 1 1 -.01 -91" fill="none"/><text font-size="4.2" letter-spacing="1.3" fill="rgba(255,201,121,.45)" font-family="DM Mono,monospace"><textPath href="#anillo">' +
