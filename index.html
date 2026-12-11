@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   SedeSana · landing + repositorio
-  Estructura:  index.html  ·  css/styles.css  ·  js/app.js  ·  assets/img/*  ·  assets/vendor/lenis.min.js
+  Estructura:  index.html  ·  css/styles.css  ·  js/app.js  ·  js/radio.js  ·  assets/musica/*  ·  assets/img/*  ·  assets/vendor/lenis.min.js
   Seguridad:   CSP restrictiva (sin inline), referrer-policy, video local, sin CDN de scripts.
   Servidor:    añade además cabeceras HTTP (la CSP por <meta> no soporta frame-ancestors):
                Content-Security-Policy: frame-ancestors 'none' · X-Content-Type-Options: nosniff
@@ -12,7 +12,7 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' https:; frame-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' https:; frame-src 'none'; connect-src 'self' https://www.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
@@ -286,7 +286,7 @@
       </div>
     </div>
 
-    <!-- Emisora virtual: la URL del stream se configura en js/radio.js -->
+    <!-- Emisora virtual: arranca sola con la lista de js/radio.js; el botón pausa o reanuda. -->
     <div class="radio" id="radio" role="region" aria-label="Emisora en línea">
       <button
         class="radio-play"
